@@ -1,0 +1,443 @@
+
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>中日跟讀｜全六頁＋接客8大用語｜中文後日文兩遍｜可調速度</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --card: rgba(255,255,255,0.08);
+      --card2: rgba(255,255,255,0.10);
+      --line: rgba(255,255,255,0.14);
+      --text: rgba(255,255,255,0.92);
+      --muted: rgba(255,255,255,0.68);
+      --accent: #7c5cff;
+      --accent2: #26d07c;
+      --warn: #ffcc66;
+      --shadow: 0 18px 60px rgba(0,0,0,0.35);
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "PingFang TC", "Noto Sans TC", Arial, sans-serif;
+      background:
+        radial-gradient(1100px 500px at 10% 10%, rgba(124,92,255,0.35), transparent 65%),
+        radial-gradient(900px 520px at 85% 18%, rgba(38,208,124,0.25), transparent 60%),
+        radial-gradient(900px 520px at 70% 90%, rgba(255,204,102,0.18), transparent 65%),
+        linear-gradient(180deg, #0b1020 0%, #070a14 100%);
+      color: var(--text);
+    }
+    header {
+      position: sticky; top: 0; z-index: 50;
+      backdrop-filter: blur(12px);
+      background: linear-gradient(180deg, rgba(11,16,32,0.92), rgba(11,16,32,0.60));
+      border-bottom: 1px solid var(--line);
+    }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 18px 16px; }
+    .top {
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    }
+    h1 { margin: 0; font-size: 18px; letter-spacing: .2px; }
+    .subtitle { margin-top: 6px; color: var(--muted); font-size: 13px; line-height: 1.5; }
+    .pill {
+      display: inline-flex; gap: 8px; align-items: center;
+      padding: 8px 10px; border: 1px solid var(--line);
+      border-radius: 999px; background: rgba(255,255,255,0.06);
+      color: var(--muted); font-size: 12px;
+    }
+    main { padding: 18px 16px 70px; }
+    .grid { max-width: 1100px; margin: 0 auto; display: grid; gap: 14px; }
+    .panel {
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, var(--card), rgba(255,255,255,0.05));
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .panel .hd {
+      padding: 14px 14px 10px;
+      border-bottom: 1px solid var(--line);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+    .controls {
+      display: flex; gap: 10px; flex-wrap: wrap; align-items: center;
+    }
+    .input {
+      flex: 1; min-width: 240px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.06);
+      color: var(--text);
+      outline: none;
+    }
+    .input::placeholder { color: rgba(255,255,255,0.45); }
+    .btn {
+      padding: 10px 12px; border-radius: 12px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.06);
+      color: var(--text);
+      cursor: pointer;
+      transition: transform .06s ease, background .15s ease, border-color .15s ease;
+      user-select: none;
+    }
+    .btn:hover { background: rgba(255,255,255,0.10); border-color: rgba(255,255,255,0.22); }
+    .btn:active { transform: translateY(1px); }
+    .btn.primary {
+      background: linear-gradient(180deg, rgba(124,92,255,0.35), rgba(124,92,255,0.12));
+      border-color: rgba(124,92,255,0.55);
+    }
+    .btn.good {
+      background: linear-gradient(180deg, rgba(38,208,124,0.32), rgba(38,208,124,0.12));
+      border-color: rgba(38,208,124,0.55);
+    }
+    .btn.warn {
+      background: linear-gradient(180deg, rgba(255,204,102,0.25), rgba(255,204,102,0.10));
+      border-color: rgba(255,204,102,0.55);
+    }
+    .row {
+      display: grid; grid-template-columns: 70px 1fr 260px;
+      gap: 12px; align-items: center;
+      padding: 14px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .row:last-child { border-bottom: none; }
+    .idx {
+      font-variant-numeric: tabular-nums;
+      color: rgba(255,255,255,0.55);
+      font-size: 13px;
+    }
+    .text .zh { font-size: 16px; }
+    .text .jp { font-size: 16px; margin-top: 6px; color: rgba(202,198,255,0.95); }
+    .text .hint { margin-top: 6px; color: rgba(255,255,255,0.55); font-size: 12px; }
+    .rbtns { display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; }
+    .badge {
+      display:inline-flex; align-items:center; gap:8px;
+      padding: 7px 10px; border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(255,255,255,0.05);
+      color: rgba(255,255,255,0.70);
+      font-size: 12px;
+    }
+    .sliderWrap {
+      display:flex; align-items:center; gap:10px;
+      padding: 10px 12px; border-radius: 14px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.05);
+    }
+    input[type="range"] { width: 180px; }
+    .small {
+      color: rgba(255,255,255,0.60);
+      font-size: 12px;
+    }
+    .note {
+      padding: 12px 14px;
+      color: rgba(255,255,255,0.68);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+    .twoCol {
+      display:grid; grid-template-columns: 1.1fr .9fr; gap: 14px;
+    }
+    @media (max-width: 900px) {
+      .twoCol { grid-template-columns: 1fr; }
+      .row { grid-template-columns: 60px 1fr; }
+      .rbtns { grid-column: 1 / -1; justify-content: flex-start; }
+    }
+    .footer {
+      max-width: 1100px; margin: 0 auto; padding: 10px 16px 26px;
+      color: rgba(255,255,255,0.50); font-size: 12px;
+    }
+    kbd {
+      padding: 2px 6px; border: 1px solid rgba(255,255,255,0.22);
+      border-bottom-width: 2px; border-radius: 6px;
+      background: rgba(255,255,255,0.06);
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>中日跟讀（中文 → 日文×2）｜全六頁＋接客8大用語｜可調速度</h1>
+        <div class="subtitle">
+          點「播放」：先唸中文，接著日文唸<strong>兩遍</strong>。可用搜尋快速找句子。若沒聲音，請確認瀏覽器允許播放語音（Chrome 建議）。
+        </div>
+      </div>
+      <div class="pill">快捷鍵：<kbd>Space</kbd> 播放/暫停　<kbd>Esc</kbd> 停止</div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="grid twoCol">
+    <section class="panel">
+      <div class="hd">
+        <div class="controls" style="width:100%">
+          <input id="q" class="input" type="search" placeholder="搜尋：輸入中文或日文（例：謝謝 / ありがとう / 火曜日）" />
+          <button class="btn primary" id="playSeq">依序播放（從篩選後第1句）</button>
+          <button class="btn warn" id="stop">停止</button>
+        </div>
+        <div class="controls" style="width:100%">
+          <div class="sliderWrap">
+            <span class="badge">語速</span>
+            <input id="rate" type="range" min="0.6" max="1.2" step="0.05" value="0.95" />
+            <span class="badge"><span id="rateVal">0.95</span>x</span>
+          </div>
+          <div class="sliderWrap">
+            <span class="badge">中文→日文間隔</span>
+            <input id="gap" type="range" min="200" max="2000" step="100" value="900" />
+            <span class="badge"><span id="gapVal">900</span>ms</span>
+          </div>
+          <div class="sliderWrap">
+            <span class="badge">日文兩遍間隔</span>
+            <input id="gap2" type="range" min="100" max="1500" step="100" value="500" />
+            <span class="badge"><span id="gap2Val">500</span>ms</span>
+          </div>
+        </div>
+      </div>
+      <div class="note">
+        教學建議：先用 <b>0.85x</b> 跟讀 1 回，再調回 <b>0.95x~1.0x</b> 跟讀 1 回。日文第二遍用來「跟上節奏、修正發音」。
+        <br/>小提醒：第一次點播放時，瀏覽器可能會要求授權語音（允許即可）。
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="hd">
+        <div class="badge">語音設定</div>
+        <div class="controls">
+          <button class="btn good" id="pickVoices">重新載入語音</button>
+          <button class="btn" id="testJP">測試日文聲音</button>
+          <button class="btn" id="testZH">測試中文聲音</button>
+        </div>
+      </div>
+      <div class="note">
+        本頁使用瀏覽器內建 Speech Synthesis（不需音檔）。
+        <ul>
+          <li>日文語音：自動選擇 <b>ja-JP</b>（若有多個，優先選日文聲音）。</li>
+          <li>中文語音：使用 <b>zh-TW</b>（或可用系統可用的中文聲音）。</li>
+          <li>若 macOS 沒日文語音：到「系統設定 → 輔助使用 → 朗讀內容」新增日文語音。</li>
+        </ul>
+      </div>
+    </section>
+  </div>
+
+  <section class="panel" style="max-width:1100px;margin:14px auto 0;">
+    <div class="hd">
+      <div class="badge">句子清單（共 <span id="count"></span> 句）</div>
+      <div class="controls">
+        <div class="badge">目前：<span id="now">—</span></div>
+      </div>
+    </div>
+    <div id="list"></div>
+  </section>
+</main>
+
+<div class="footer">離線使用：下載後直接開啟即可。建議 Chrome。若仍無聲音：檢查「網站設定 → 聲音/自動播放」是否允許。</div>
+
+<script>
+const DATA = [{"zh": "早安。", "jp": "おはようございます。", "id": 1}, {"zh": "你好。", "jp": "こんにちは。", "id": 2}, {"zh": "晚安。", "jp": "こんばんは。", "id": 3}, {"zh": "初次見面。", "jp": "初めまして。", "id": 4}, {"zh": "我是___。", "jp": "___と申します。", "id": 5}, {"zh": "我是來自台灣___的學生。", "jp": "台湾から___の学生です。", "id": 6}, {"zh": "我從___來的。", "jp": "___から来ました。", "id": 7}, {"zh": "能夠與你見面真的非常高興。", "jp": "お会いできて嬉しいです。", "id": 8}, {"zh": "請多多指教。", "jp": "どうぞよろしくお願いします。", "id": 9}, {"zh": "最近好嗎？", "jp": "お元気ですか。", "id": 10}, {"zh": "再見。", "jp": "さようなら。", "id": 11}, {"zh": "晚安(睡前)。", "jp": "おやすみなさい。", "id": 12}, {"zh": "謝謝。", "jp": "ありがとうございます。", "id": 13}, {"zh": "不客氣。", "jp": "どういたしまして。", "id": 14}, {"zh": "不好意思。", "jp": "すみません。", "id": 15}, {"zh": "對不起。", "jp": "ごめんなさい。", "id": 16}, {"zh": "想請問一個問題。", "jp": "聞きたいですが、", "id": 17}, {"zh": "我不懂日文。", "jp": "私は日本語がわかりません。", "id": 18}, {"zh": "你會說中文(英文)嗎？", "jp": "中国語(英語)が話せますか。", "id": 19}, {"zh": "___在哪裡？", "jp": "___はどこですか。", "id": 20}, {"zh": "有___嗎？", "jp": "___はありますか。", "id": 21}, {"zh": "這個/那個/那個是什麼？", "jp": "これ/それ/あれは何ですか。", "id": 22}, {"zh": "請說慢一點。", "jp": "ゆっくり言ってください。", "id": 23}, {"zh": "請再說一次。", "jp": "もう一度言ってください。", "id": 24}, {"zh": "請把那個寫在這裡。", "jp": "それをここに書いてください。", "id": 25}, {"zh": "請給我看___。", "jp": "___を見せてください。", "id": 26}, {"zh": "請給我___。", "jp": "___をお願いします。", "id": 27}, {"zh": "請等一下。", "jp": "ちょっと待ってください。", "id": 28}, {"zh": "這個多少錢？", "jp": "これはいくらですか。", "id": 29}, {"zh": "這是日本製的嗎？", "jp": "これは日本製ですか。", "id": 30}, {"zh": "這裡有賣___嗎？", "jp": "ここで___は売っていますか。", "id": 31}, {"zh": "有再大/小一點的嗎？", "jp": "もっと大きい／小さいのはありますか。", "id": 32}, {"zh": "我想要___顏色的。", "jp": "___色のが欲しいです。", "id": 33}, {"zh": "可以試穿嗎？", "jp": "これを試着できますか。", "id": 34}, {"zh": "請幫我結帳。", "jp": "お会計お願いします。", "id": 35}, {"zh": "開動了。", "jp": "いただきます。", "id": 36}, {"zh": "多謝款待。", "jp": "ごちそうさまでした。", "id": 37}, {"zh": "天婦羅", "jp": "天ぷら", "id": 38}, {"zh": "炸豬排", "jp": "とんかつ", "id": 39}, {"zh": "壽喜燒", "jp": "すき焼き", "id": 40}, {"zh": "涮涮鍋", "jp": "しゃぶしゃぶ", "id": 41}, {"zh": "火鍋類", "jp": "鍋物", "id": 42}, {"zh": "拉麵", "jp": "ラーメン", "id": 43}, {"zh": "蕎麥麵", "jp": "そば", "id": 44}, {"zh": "烏龍麵", "jp": "うどん", "id": 45}, {"zh": "關東煮", "jp": "おでん", "id": 46}, {"zh": "咖哩", "jp": "カレー", "id": 47}, {"zh": "串燒", "jp": "焼き鳥", "id": 48}, {"zh": "大阪燒", "jp": "お好み焼き", "id": 49}, {"zh": "章魚燒", "jp": "たこ焼き", "id": 50}, {"zh": "炒麵", "jp": "焼きそば", "id": 51}, {"zh": "親子丼", "jp": "親子丼", "id": 52}, {"zh": "鰻魚飯", "jp": "うなぎ丼", "id": 53}, {"zh": "壽司", "jp": "お寿司", "id": 54}, {"zh": "生魚片", "jp": "刺身", "id": 55}, {"zh": "留下了美好的回憶。", "jp": "良い思い出になりました。", "id": 56}, {"zh": "今天很愉快。", "jp": "今日楽しかったです。", "id": 57}, {"zh": "等會見。", "jp": "また後で。", "id": 58}, {"zh": "明天見。", "jp": "また明日。", "id": 59}, {"zh": "再會。", "jp": "また会いましょう。", "id": 60}, {"zh": "月", "jp": "がつ", "id": 61}, {"zh": "日", "jp": "にち", "id": 62}, {"zh": "星期一", "jp": "月曜日", "id": 63}, {"zh": "星期二", "jp": "火曜日", "id": 64}, {"zh": "星期三", "jp": "水曜日", "id": 65}, {"zh": "星期四", "jp": "木曜日", "id": 66}, {"zh": "星期五", "jp": "金曜日", "id": 67}, {"zh": "星期六", "jp": "土曜日", "id": 68}, {"zh": "星期日", "jp": "日曜日", "id": 69}, {"zh": "1個", "jp": "ひとつ", "id": 70}, {"zh": "2個", "jp": "ふたつ", "id": 71}, {"zh": "3個", "jp": "みっつ", "id": 72}, {"zh": "4個", "jp": "よっつ", "id": 73}, {"zh": "5個", "jp": "いつつ", "id": 74}, {"zh": "6個", "jp": "むっつ", "id": 75}, {"zh": "7個", "jp": "ななつ", "id": 76}, {"zh": "8個", "jp": "やっつ", "id": 77}, {"zh": "9個", "jp": "ここのつ", "id": 78}, {"zh": "10個", "jp": "とお", "id": 79}, {"zh": "白", "jp": "白", "id": 80}, {"zh": "黑", "jp": "黒", "id": 81}, {"zh": "灰", "jp": "グレー", "id": 82}, {"zh": "紅", "jp": "赤", "id": 83}, {"zh": "橘", "jp": "オレンジ", "id": 84}, {"zh": "黃", "jp": "黄色", "id": 85}, {"zh": "綠", "jp": "緑", "id": 86}, {"zh": "藍", "jp": "青", "id": 87}, {"zh": "紫", "jp": "紫", "id": 88}, {"zh": "卡其", "jp": "カーキ", "id": 89}, {"zh": "咖啡", "jp": "茶色", "id": 90}, {"zh": "粉紅", "jp": "ピンク", "id": 91}, {"zh": "—— 接客 8 大用語 ——", "jp": "", "id": 92}, {"zh": "歡迎光臨。", "jp": "いらっしゃいませ", "id": 93}, {"zh": "好的，明白了。", "jp": "はい、かしこまりました", "id": 94}, {"zh": "請稍等一下。", "jp": "しょうしょうおまちくださいませ", "id": 95}, {"zh": "非常抱歉，讓您久等了。", "jp": "たいへんおまたせいたしました", "id": 96}, {"zh": "非常抱歉。", "jp": "もうしわけございません", "id": 97}, {"zh": "不好意思／我先告辭一下。", "jp": "しつれいいたします", "id": 98}, {"zh": "不好意思，麻煩您了。", "jp": "おそれいります", "id": 99}, {"zh": "謝謝您。", "jp": "ありがとうございます", "id": 100}];
+
+let jpVoice = null;
+let zhVoice = null;
+
+const qEl = document.getElementById('q');
+const listEl = document.getElementById('list');
+const countEl = document.getElementById('count');
+const nowEl = document.getElementById('now');
+
+const rateEl = document.getElementById('rate');
+const rateVal = document.getElementById('rateVal');
+const gapEl = document.getElementById('gap');
+const gapVal = document.getElementById('gapVal');
+const gap2El = document.getElementById('gap2');
+const gap2Val = document.getElementById('gap2Val');
+
+rateVal.textContent = rateEl.value;
+gapVal.textContent = gapEl.value;
+gap2Val.textContent = gap2El.value;
+
+rateEl.addEventListener('input', ()=> rateVal.textContent = rateEl.value);
+gapEl.addEventListener('input', ()=> gapVal.textContent = gapEl.value);
+gap2El.addEventListener('input', ()=> gap2Val.textContent = gap2El.value);
+
+function loadVoices() {
+  const voices = speechSynthesis.getVoices();
+  // Pick Japanese voice
+  const jpCandidates = voices.filter(v => (v.lang || '').toLowerCase().startsWith('ja'));
+  jpVoice = jpCandidates.find(v => /japan|kyoko|otoya|haruka|yuna/i.test(v.name)) || jpCandidates[0] || null;
+
+  // Pick Traditional Chinese voice preference
+  const zhCandidates = voices.filter(v => (v.lang || '').toLowerCase().startsWith('zh'));
+  zhVoice = zhCandidates.find(v => /tw|hant|taiwan/i.test(v.lang) || /mei-jia|ting-ting|sin-ji/i.test(v.name)) || zhCandidates[0] || null;
+
+  return {voices, jpVoice, zhVoice};
+}
+
+function speak(text, lang, voice) {
+  return new Promise((resolve) => {
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = lang;
+    u.rate = parseFloat(rateEl.value);
+    if (voice) u.voice = voice;
+    u.onend = () => resolve();
+    u.onerror = () => resolve(); // fail-soft
+    speechSynthesis.speak(u);
+  });
+}
+
+function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
+
+async function speakBothTwice(zh, jp, label) {
+  speechSynthesis.cancel(); // stop anything current
+  nowEl.textContent = label;
+  await speak(zh, 'zh-TW', zhVoice);
+  await sleep(parseInt(gapEl.value, 10));
+  await speak(jp, 'ja-JP', jpVoice);
+  await sleep(parseInt(gap2El.value, 10));
+  await speak(jp, 'ja-JP', jpVoice);
+}
+
+function renderList() {
+  listEl.innerHTML = '';
+  const q = (qEl.value || '').trim().toLowerCase();
+  const filtered = DATA.filter(it => {
+    if (!q) return true;
+    return it.zh.toLowerCase().includes(q) || it.jp.toLowerCase().includes(q);
+  });
+  countEl.textContent = filtered.length + ' / ' + DATA.length;
+
+  for (const it of filtered) {
+    const row = document.createElement('div');
+
+    // Section divider row: jp empty + zh begins with '——'
+    if ((!it.jp || it.jp.trim()==='') && (it.zh || '').trim().startsWith('——')) {
+      row.className = 'row';
+      row.style.gridTemplateColumns = '1fr';
+      row.style.background = 'rgba(255,255,255,0.04)';
+      row.innerHTML = `
+        <div style="padding:6px 2px;">
+          <div class="badge" style="border-color: rgba(124,92,255,0.45); color: rgba(202,198,255,0.95);">
+            ${escapeHtml(it.zh.replace(/—/g,'').trim())}
+          </div>
+        </div>
+      `;
+      listEl.appendChild(row);
+      continue;
+    }
+
+    row.className = 'row';
+    row.innerHTML = `
+      <div class="idx">${String(it.id).padStart(3,'0')}</div>
+      <div class="text">
+        <div class="zh">${escapeHtml(it.zh)}</div>
+        <div class="jp">${escapeHtml(it.jp)}</div>
+        <div class="hint">播放順序：中文 →（間隔）→ 日文 →（間隔）→ 日文</div>
+      </div>
+      <div class="rbtns">
+        <button class="btn primary" data-act="play" data-id="${it.id}">播放</button>
+        <button class="btn" data-act="playjp" data-id="${it.id}">只唸日文×2</button>
+        <button class="btn" data-act="copy" data-id="${it.id}">複製</button>
+      </div>
+    `;
+    listEl.appendChild(row);
+  }
+}
+
+function escapeHtml(s) {
+  return s.replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+qEl.addEventListener('input', renderList);
+
+listEl.addEventListener('click', async (e) => {
+  const btn = e.target.closest('button');
+  if (!btn) return;
+  const act = btn.getAttribute('data-act');
+  const id = parseInt(btn.getAttribute('data-id'), 10);
+  const it = DATA.find(x => x.id === id);
+  if (!it) return;
+
+  const label = String(it.id).padStart(3,'0') + '｜' + it.zh + ' / ' + it.jp;
+
+  if (act === 'play') {
+    await speakBothTwice(it.zh, it.jp, label);
+  } else if (act === 'playjp') {
+    speechSynthesis.cancel();
+    nowEl.textContent = label + '（日文×2）';
+    await speak(it.jp, 'ja-JP', jpVoice);
+    await sleep(parseInt(gap2El.value, 10));
+    await speak(it.jp, 'ja-JP', jpVoice);
+  } else if (act === 'copy') {
+    const t = `${String(it.id).padStart(3,'0')}. ${it.zh} / ${it.jp}`;
+    try { await navigator.clipboard.writeText(t); btn.textContent='已複製'; setTimeout(()=>btn.textContent='複製',900); }
+    catch { alert(t); }
+  }
+});
+
+document.getElementById('pickVoices').addEventListener('click', () => {
+  const {jpVoice: jv, zhVoice: zv} = loadVoices();
+  const jpName = jv ? `${jv.name} (${jv.lang})` : '找不到 ja-JP 語音';
+  const zhName = zv ? `${zv.name} (${zv.lang})` : '找不到中文語音';
+  alert('已重新載入語音\n日文：' + jpName + '\n中文：' + zhName);
+});
+
+document.getElementById('testJP').addEventListener('click', async ()=> {
+  loadVoices();
+  await speak('お会いできて嬉しいです。', 'ja-JP', jpVoice);
+});
+document.getElementById('testZH').addEventListener('click', async ()=> {
+  loadVoices();
+  await speak('能夠與你見面真的非常高興。', 'zh-TW', zhVoice);
+});
+
+let seq = [];
+let seqIdx = 0;
+document.getElementById('playSeq').addEventListener('click', async () => {
+  // build queue from currently rendered list rows order
+  const q = (qEl.value || '').trim().toLowerCase();
+  seq = DATA.filter(it => !q || it.zh.toLowerCase().includes(q) || it.jp.toLowerCase().includes(q));
+  seqIdx = 0;
+  if (!seq.length) return;
+
+  // play sequentially
+  for (seqIdx = 0; seqIdx < seq.length; seqIdx++) {
+    const it = seq[seqIdx];
+    const label = String(it.id).padStart(3,'0') + '｜' + it.zh + ' / ' + it.jp;
+    await speakBothTwice(it.zh, it.jp, label);
+    await sleep(180); // tiny breathing gap
+    if (seq === null) break; // stopped
+  }
+});
+
+document.getElementById('stop').addEventListener('click', () => {
+  seq = null;
+  seqIdx = 0;
+  speechSynthesis.cancel();
+  nowEl.textContent = '—';
+});
+
+// Keyboard shortcuts
+document.addEventListener('keydown', (e) => {
+  if (e.code === 'Escape') {
+    document.getElementById('stop').click();
+  } else if (e.code === 'Space') {
+    // Space toggles pause/resume
+    e.preventDefault();
+    if (speechSynthesis.speaking && !speechSynthesis.paused) speechSynthesis.pause();
+    else if (speechSynthesis.paused) speechSynthesis.resume();
+  }
+});
+
+// Voice list loads async in some browsers
+speechSynthesis.onvoiceschanged = () => loadVoices();
+loadVoices();
+renderList();
+</script>
+</body>
+</html>
